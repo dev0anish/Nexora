@@ -272,6 +272,15 @@ impl Storage {
         self.get_setting("bookmarks_bar").as_deref() != Some("0")
     }
 
+    /// Custom start page URL. Empty means the NEXORA new tab page.
+    pub fn start_page(&self) -> String {
+        self.get_setting("start_page").unwrap_or_default()
+    }
+
+    pub fn set_start_page(&self, url: &str) {
+        self.set_setting("start_page", url.trim());
+    }
+
     pub fn blocked_total(&self) -> u64 {
         self.get_setting("blocked_total")
             .and_then(|v| v.parse().ok())

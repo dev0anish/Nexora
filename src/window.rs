@@ -453,7 +453,12 @@ impl BrowserWindow {
         match uri {
             Some(u) => view.load_uri(u),
             None => {
-                view.load_uri(home::NEW_TAB_URI);
+                let start = self.state.storage.start_page();
+                if start.is_empty() {
+                    view.load_uri(home::NEW_TAB_URI);
+                } else {
+                    view.load_uri(&start);
+                }
                 view.grab_focus();
             }
         }
@@ -1899,6 +1904,53 @@ fn show_settings(w: &Rc<BrowserWindow>) {
     });
     search_group.add(&combo);
     browsing.add(&search_group);
+
+    let start_group = adw::PreferencesGroup::builder()
+        .title("Start page")
+        .description("Shown in a new tab and when the browser starts with no saved tabs.")
+        .build();
+    let start_model = gtk::StringList::new(&["New tab page", "Custom page"]);
+    let start_combo = adw::ComboRow::builder()
+        .title("Open new tabs with")
+        .model(&start_model)
+        .build();
+    let current_start = w.state.storage.start_page();
+    let start_custom = !current_start.is_empty();
+    start_combo.set_selected(if start_custom { 1 } else { 0 });
+    let start_entry = adw::EntryRow::builder()
+        .title("Custom address")
+        .text(&current_start)
+        .show_apply_button(true)
+        .build();
+    start_entry.set_visible(start_custom);
+    start_group.add(&start_combo);
+    start_group.add(&start_entry);
+    {
+        let state = w.state.clone();
+        let entry_ref = start_entry.clone();
+        start_combo.connect_selected_notify(move |row| {
+            if row.selected() == 1 {
+                entry_ref.set_visible(true);
+                entry_ref.grab_focus();
+            } else {
+                state.storage.set_start_page("");
+                entry_ref.set_visible(false);
+            }
+        });
+    }
+    {
+        let state = w.state.clone();
+        let save = move |entry: &adw::EntryRow| {
+            let url = address::to_start_url(&entry.text());
+            if entry.text().trim() != url {
+                entry.set_text(&url);
+            }
+            state.storage.set_start_page(&url);
+        };
+        start_entry.connect_apply(save.clone());
+        start_entry.connect_entry_activated(save);
+    }
+    browsing.add(&start_group);
 
     let privacy_group = adw::PreferencesGroup::builder()
         .title("Privacy")

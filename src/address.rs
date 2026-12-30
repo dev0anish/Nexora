@@ -51,6 +51,19 @@ pub fn to_url_or_search(input: &str, engine: &str) -> String {
     search_url(text, engine)
 }
 
+/// Clean a typed start page address. Empty text gives an empty string, which
+/// means the built-in new tab page. Text without a scheme gets https://.
+pub fn to_start_url(input: &str) -> String {
+    let text = input.trim();
+    if text.is_empty() {
+        return String::new();
+    }
+    if text.contains("://") || text.starts_with("about:") {
+        return text.to_string();
+    }
+    format!("https://{text}")
+}
+
 /// Build a search URL for the named engine. Unknown names fall back to DuckDuckGo.
 pub fn search_url(query: &str, engine: &str) -> String {
     let prefix = ENGINES
@@ -89,6 +102,14 @@ mod tests {
     fn keeps_explicit_scheme() {
         assert_eq!(to_url_or_search("http://example.com", DEFAULT_ENGINE), "http://example.com");
         assert_eq!(to_url_or_search("about:blank", DEFAULT_ENGINE), "about:blank");
+    }
+
+    #[test]
+    fn builds_start_urls() {
+        assert_eq!(to_start_url("  "), "");
+        assert_eq!(to_start_url("example.com"), "https://example.com");
+        assert_eq!(to_start_url("http://example.com"), "http://example.com");
+        assert_eq!(to_start_url("about:blank"), "about:blank");
     }
 
     #[test]
