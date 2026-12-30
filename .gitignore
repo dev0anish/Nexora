@@ -1,0 +1,8 @@
+/target/
+/build-dir/
+/.flatpak-builder/
+/.freebuff/
+/.cloud-attachments/
+/nexora.flatpak
+*.log
+/Browser project plan and context.txt

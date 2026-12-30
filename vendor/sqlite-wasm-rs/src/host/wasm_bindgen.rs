@@ -1,0 +1,84 @@
+//! `wasm-bindgen` implementation of the host services.
+
+use core::time::Duration;
+use js_sys::{Array, Atomics, Date, Function, Int32Array, Math, Reflect, WebAssembly};
+use wasm_bindgen::prelude::wasm_bindgen;
+use wasm_bindgen::{JsCast, JsValue};
+
+/// Sleeps synchronously using JavaScript `Atomics.wait` on a private shared buffer.
+///
+/// Falls back to a no-op if a shared buffer cannot be obtained or the current
+/// thread cannot block, including browser main threads. Does not require the
+/// Wasm `atomics` target feature.
+pub(super) fn sleep(duration: Duration) {
+    // Fall back to a no-op if lookup, construction, or waiting fails.
+    let wait = || -> Result<(), JsValue> {
+        // Prefer the global SharedArrayBuffer constructor.
+        let constructor = Reflect::get(&js_sys::global(), &JsValue::from_str("SharedArrayBuffer"))
+            .and_then(|value| value.dyn_into::<Function>())
+            .or_else(|_| {
+                // If unavailable, obtain the constructor from the module's buffer.
+                // <https://html.spec.whatwg.org/multipage/webappapis.html#creating-a-new-javascript-realm>
+                //
+                // Unshared memory yields an ArrayBuffer constructor; Atomics.wait
+                // will then return Err, leaving sleep as a no-op.
+                let memory = wasm_bindgen::memory().unchecked_into::<WebAssembly::Memory>();
+
+                Reflect::get(&memory.buffer(), &JsValue::from_str("constructor"))?
+                    .dyn_into::<Function>()
+            })?;
+
+        let buffer = Reflect::construct(&constructor, &Array::of1(&JsValue::from_f64(4.0)))?;
+        let word = Int32Array::new(&buffer);
+
+        Atomics::wait_with_timeout(&word, 0, 0, duration.as_secs_f64() * 1000.0)?;
+
+        Ok(())
+    };
+
+    let _ = wait();
+}
+
+/// Returns UTC Unix milliseconds from JavaScript's clock.
+pub(super) fn now_ms() -> Option<i64> {
+    let milliseconds = Date::now();
+    milliseconds.is_finite().then_some(milliseconds as i64)
+}
+
+#[wasm_bindgen]
+extern "C" {
+    #[wasm_bindgen(js_namespace = ["globalThis", "crypto"], js_name = getRandomValues, catch)]
+    fn get_random_values(buf: &js_sys::Uint8Array) -> Result<(), JsValue>;
+}
+
+/// Fills a buffer using Web Crypto, without a weak randomness fallback.
+pub(super) fn fill_entropy(buf: &mut [u8]) -> bool {
+    // Web Crypto limits each getRandomValues request to 65,536 bytes.
+    for chunk in buf.chunks_mut(65_536) {
+        // Use an unshared JS buffer so Web Crypto also works with shared Wasm memory.
+        let array = js_sys::Uint8Array::new_with_length(chunk.len() as u32);
+        if get_random_values(&array).is_err() {
+            return false;
+        }
+        array.copy_to(chunk);
+    }
+    true
+}
+
+/// Fills a buffer using Web Crypto, falling back to non-cryptographic randomness.
+pub(super) fn random(buf: &mut [u8]) -> usize {
+    if !fill_entropy(buf) {
+        // Preserve the non-cryptographic VFS fallback, never used for encryption.
+        for byte in buf.iter_mut() {
+            *byte = (Math::random() * 256.0) as u8;
+        }
+    }
+    buf.len()
+}
+
+/// Returns the host's local timezone offset from UTC in seconds at `unix_s`.
+pub(super) fn tz_offset(unix_s: i64) -> Option<i32> {
+    let date = Date::new(&JsValue::from_f64(unix_s as f64 * 1000.0));
+    let offset = date.get_timezone_offset();
+    offset.is_finite().then_some(-(offset * 60.0) as i32)
+}

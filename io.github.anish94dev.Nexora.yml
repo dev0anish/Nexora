@@ -1,0 +1,48 @@
+app-id: io.github.anish94dev.Nexora
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: nexora
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-download
+  # Let the Flatpak import data from a normal build and from the old app id on first start.
+  - --filesystem=~/.local/share/io.github.anish94dev.Nexora:ro
+  - --filesystem=~/.local/share/io.github.anishb.Nexora:ro
+  - --filesystem=~/.local/share/io.github.anishb.Browser:ro
+  - --filesystem=~/.var/app/io.github.anishb.Nexora/data/io.github.anishb.Nexora:ro
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/nexora/cargo
+
+modules:
+  - name: nexora
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --offline --locked
+      - install -Dm755 target/release/nexora /app/bin/nexora
+      - install -Dm644 io.github.anish94dev.Nexora.desktop /app/share/applications/io.github.anish94dev.Nexora.desktop
+      - install -Dm644 io.github.anish94dev.Nexora.metainfo.xml /app/share/metainfo/io.github.anish94dev.Nexora.metainfo.xml
+      - install -Dm644 icons/512/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/512x512/apps/io.github.anish94dev.Nexora.png
+      - install -Dm644 icons/256/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/256x256/apps/io.github.anish94dev.Nexora.png
+      - install -Dm644 icons/128/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/128x128/apps/io.github.anish94dev.Nexora.png
+      - install -Dm644 icons/64/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/64x64/apps/io.github.anish94dev.Nexora.png
+      - install -Dm644 icons/48/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/48x48/apps/io.github.anish94dev.Nexora.png
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - target
+          - build-dir
+          - .freebuff
+          - .cloud-attachments
+          - nexora.flatpak

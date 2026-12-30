@@ -1,0 +1,17 @@
+[package]
+name = "nexora"
+version = "0.1.0"
+edition = "2024"
+description = "Fast, private Linux web browser built with GTK4 and WebKitGTK"
+license = "MIT"
+repository = "https://github.com/Anish94-dev/Nexora"
+readme = "README.md"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+adw = { package = "libadwaita", version = "0.9.2", features = ["v1_7"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+webkit = { package = "webkit6", version = "0.6", features = ["v2_42"] }
+adblock = { version = "0.14.0", features = ["content-blocking"] }
+ureq = "3.6.1"
+serde_json = "1.0.157"

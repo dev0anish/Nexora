@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.anish94dev.Nexora</id>
+  <name>NEXORA</name>
+  <summary>Fast, private web browser</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>A fast, private and light web browser.</p>
+    <ul>
+      <li>Blocks ads and trackers</li>
+      <li>Blocks third-party cookies</li>
+      <li>Private windows keep no local data</li>
+      <li>Bookmarks, history and settings stay on your computer</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.anish94dev.Nexora.desktop</launchable>
+  <url type="homepage">https://github.com/Anish94-dev/Nexora</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-30"/>
+  </releases>
+</component>

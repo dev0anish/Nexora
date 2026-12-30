@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=NEXORA
+GenericName=Web Browser
+Comment=Fast, private web browser
+Exec=nexora
+Icon=io.github.anish94dev.Nexora
+Type=Application
+Categories=Network;WebBrowser;
+StartupNotify=true
