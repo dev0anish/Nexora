@@ -7,3 +7,4 @@
 *.log
 /Browser project plan and context.txt
 /build-dir-flathub/
+nexora_*_amd64.deb

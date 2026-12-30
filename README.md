@@ -104,6 +104,23 @@ the same `flatpak remote-add` command.
 
 After a log out and log in, NEXORA also shows in the app menu.
 
+## Install from the .deb (Ubuntu 24.04 or newer)
+
+The `.deb` file is small and uses the GTK4, libadwaita and WebKitGTK libraries
+that Ubuntu already has. It needs GTK 4.14 or newer, libadwaita 1.5 or newer
+and WebKitGTK 6.0. This is true for Ubuntu 24.04 and newer, Linux Mint 22 and
+newer, and Debian 13 and newer.
+
+```
+sudo apt install ./nexora_0.1.1_amd64.deb
+```
+
+Start NEXORA from your app menu, or run `nexora` in a terminal. To remove it:
+
+```
+sudo apt remove nexora
+```
+
 ## Build the Flatpak and bundle
 
 The Flatpak manifest is `io.github.dev0anish.Nexora.yml`. It uses the GNOME
