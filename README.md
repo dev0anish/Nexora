@@ -99,20 +99,20 @@ the same `flatpak remote-add` command.
 3. Start NEXORA from your app menu, or with:
 
    ```
-   flatpak run io.github.anish94dev.Nexora
+   flatpak run io.github.dev0anish.Nexora
    ```
 
 After a log out and log in, NEXORA also shows in the app menu.
 
 ## Build the Flatpak and bundle
 
-The Flatpak manifest is `io.github.anish94dev.Nexora.yml`. It uses the GNOME
+The Flatpak manifest is `io.github.dev0anish.Nexora.yml`. It uses the GNOME
 runtime and the Rust SDK extension. Crates are vendored in `vendor/` so the
 build needs no network.
 
 ```
-flatpak-builder --user --install --force-clean build-dir io.github.anish94dev.Nexora.yml
-flatpak build-bundle ~/.local/share/flatpak/repo nexora.flatpak io.github.anish94dev.Nexora master
+flatpak-builder --user --install --force-clean build-dir io.github.dev0anish.Nexora.yml
+flatpak build-bundle ~/.local/share/flatpak/repo nexora.flatpak io.github.dev0anish.Nexora master
 ```
 
 ## Saved state
@@ -124,9 +124,9 @@ flatpak build-bundle ~/.local/share/flatpak/repo nexora.flatpak io.github.anish9
 
 ## Data location
 
-All local data is in `~/.local/share/io.github.anish94dev.Nexora/` for a normal
+All local data is in `~/.local/share/io.github.dev0anish.Nexora/` for a normal
 build. The Flatpak keeps its data in
-`~/.var/app/io.github.anish94dev.Nexora/data/io.github.anish94dev.Nexora/`. On first
+`~/.var/app/io.github.dev0anish.Nexora/data/io.github.dev0anish.Nexora/`. On first
 start the Flatpak copies the data from the normal build folder. To import it
 again, delete the Flatpak data folder and start the app.
 
@@ -134,7 +134,7 @@ again, delete the Flatpak data folder and start the app.
 - `adblock/rules.json` — compiled ad block rules, refreshed every 7 days
 - `filters/` — WebKit content filters
 
-Data from the old `io.github.anishb.Nexora` app id (both the normal build
+Data from the older `io.github.anish94dev.Nexora` and `io.github.anishb.Nexora` app ids (both the normal build
 and the Flatpak) is copied here on first start. Data from the older
 `io.github.anishb.Browser` folder is also copied.
 

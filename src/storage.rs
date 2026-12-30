@@ -33,6 +33,8 @@ fn migrate_old_data(new: &Path) {
     }
     let home = glib::home_dir();
     let candidates = [
+        home.join(".var/app/io.github.anish94dev.Nexora/data/io.github.dev0anish.Nexora"),
+        home.join(".local/share/io.github.anish94dev.Nexora"),
         home.join(".var/app/io.github.anishb.Nexora/data/io.github.anishb.Nexora"),
         glib::user_data_dir().join("io.github.anishb.Browser"),
         home.join(".local/share/io.github.anishb.Nexora"),

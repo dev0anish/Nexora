@@ -1,0 +1,38 @@
+app-id: io.github.dev0anish.Nexora
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: nexora
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-download
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/nexora/cargo
+
+modules:
+  - name: nexora
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --offline --locked
+      - install -Dm755 target/release/nexora /app/bin/nexora
+      - install -Dm644 io.github.dev0anish.Nexora.desktop /app/share/applications/io.github.dev0anish.Nexora.desktop
+      - install -Dm644 io.github.dev0anish.Nexora.metainfo.xml /app/share/metainfo/io.github.dev0anish.Nexora.metainfo.xml
+      - install -Dm644 icons/512/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/512x512/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/256/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/256x256/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/128/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/128x128/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/64/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/64x64/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/48/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/48x48/apps/io.github.dev0anish.Nexora.png
+    sources:
+      - type: git
+        url: https://github.com/dev0anish/Nexora.git
+        tag: v0.1.1

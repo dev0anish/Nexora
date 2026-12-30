@@ -1,10 +1,10 @@
 [package]
 name = "nexora"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Fast, private Linux web browser built with GTK4 and WebKitGTK"
 license = "MIT"
-repository = "https://github.com/Anish94-dev/Nexora"
+repository = "https://github.com/dev0anish/Nexora"
 readme = "README.md"
 
 [dependencies]

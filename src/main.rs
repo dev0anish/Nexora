@@ -26,7 +26,7 @@ pub struct AppState {
     pub windows: RefCell<Vec<std::rc::Weak<window::BrowserWindow>>>,
 }
 
-const APP_ID: &str = "io.github.anish94dev.Nexora";
+const APP_ID: &str = "io.github.dev0anish.Nexora";
 
 /// Folder for all local data (settings, history, ad block cache).
 pub fn data_dir() -> std::path::PathBuf {

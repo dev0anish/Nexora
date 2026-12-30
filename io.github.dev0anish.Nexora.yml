@@ -1,4 +1,4 @@
-app-id: io.github.anish94dev.Nexora
+app-id: io.github.dev0anish.Nexora
 runtime: org.gnome.Platform
 runtime-version: "51"
 sdk: org.gnome.Sdk
@@ -16,6 +16,7 @@ finish-args:
   # Let the Flatpak import data from a normal build and from the old app id on first start.
   - --filesystem=~/.local/share/io.github.anish94dev.Nexora:ro
   - --filesystem=~/.local/share/io.github.anishb.Nexora:ro
+  - --filesystem=~/.var/app/io.github.anish94dev.Nexora/data/io.github.dev0anish.Nexora:ro
   - --filesystem=~/.local/share/io.github.anishb.Browser:ro
   - --filesystem=~/.var/app/io.github.anishb.Nexora/data/io.github.anishb.Nexora:ro
 
@@ -30,13 +31,13 @@ modules:
     build-commands:
       - cargo build --release --offline --locked
       - install -Dm755 target/release/nexora /app/bin/nexora
-      - install -Dm644 io.github.anish94dev.Nexora.desktop /app/share/applications/io.github.anish94dev.Nexora.desktop
-      - install -Dm644 io.github.anish94dev.Nexora.metainfo.xml /app/share/metainfo/io.github.anish94dev.Nexora.metainfo.xml
-      - install -Dm644 icons/512/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/512x512/apps/io.github.anish94dev.Nexora.png
-      - install -Dm644 icons/256/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/256x256/apps/io.github.anish94dev.Nexora.png
-      - install -Dm644 icons/128/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/128x128/apps/io.github.anish94dev.Nexora.png
-      - install -Dm644 icons/64/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/64x64/apps/io.github.anish94dev.Nexora.png
-      - install -Dm644 icons/48/apps/io.github.anish94dev.Nexora.png /app/share/icons/hicolor/48x48/apps/io.github.anish94dev.Nexora.png
+      - install -Dm644 io.github.dev0anish.Nexora.desktop /app/share/applications/io.github.dev0anish.Nexora.desktop
+      - install -Dm644 io.github.dev0anish.Nexora.metainfo.xml /app/share/metainfo/io.github.dev0anish.Nexora.metainfo.xml
+      - install -Dm644 icons/512/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/512x512/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/256/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/256x256/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/128/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/128x128/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/64/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/64x64/apps/io.github.dev0anish.Nexora.png
+      - install -Dm644 icons/48/apps/io.github.dev0anish.Nexora.png /app/share/icons/hicolor/48x48/apps/io.github.dev0anish.Nexora.png
     sources:
       - type: dir
         path: .
