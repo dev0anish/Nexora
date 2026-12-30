@@ -36,4 +36,4 @@ modules:
       - type: git
         url: https://github.com/dev0anish/Nexora.git
         tag: v0.1.1
-        commit: a2b3a8a2f5498fb1dd82500d5a1b141fc7eaa448
+        commit: c4561e30985307d20e1dc76b7795867a58572ef2
